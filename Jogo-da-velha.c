@@ -9,8 +9,9 @@ int ganhou(char mat[3][3]);
 void marcar(char mat[3][3], int n);
 
 void imprimir(char mat[3][3]);
+
 int main(void){
-    int i, j, n, res;
+    int i, j, n, res, velha;
     char mat[3][3];
 
     for(i=0; i<3; i++){
@@ -38,11 +39,13 @@ int main(void){
         res = ganhou(mat);
 
         imprimir(mat);
+        velha++;
 
-    }while (res==0);
+    }while (res==0 || velha<9);
 
     if (res==1) printf("\nVitoria do jogador 'X'!");
     else if (res==2) printf("\nVitoria do jogador 'O'!");
+    else if (velha==8) printf("\nDeu velha!");
 
     return 0;
 }
@@ -71,7 +74,7 @@ int ganhou(char mat[3][3]){
 void marcar(char mat[3][3], int n){
     int pos, ver=0;
 
-    printf("\nEscolha a posição [ij] (ex:13): ");
+    printf("\nEscolha a posicao [ij] (ex:13): ");
     scanf("%d", &pos);
 
 
